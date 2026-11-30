@@ -1,4 +1,10 @@
-# Tell GitHub Linguist to ignore HTML templates and focus on Python
-templates/* linguist-detectable=false
-static/* linguist-detectable=false
-data/* linguist-detectable=false
+# Treat HTML, CSS, and JS as vendored/non-detectable so Python is 100% recognized
+*.html linguist-detectable=false
+*.html linguist-vendored
+*.css linguist-detectable=false
+*.css linguist-vendored
+*.js linguist-detectable=false
+*.js linguist-vendored
+
+# Ensure Python is prioritized
+*.py linguist-detectable=true
