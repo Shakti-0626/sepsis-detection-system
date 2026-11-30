@@ -1,10 +1,24 @@
-# Treat HTML, CSS, and JS as vendored/non-detectable so Python is 100% recognized
+# Force GitHub Linguist to ignore HTML/CSS/JS everywhere
+templates/** linguist-detectable=false
+templates/** linguist-vendored
+static/** linguist-detectable=false
+static/** linguist-vendored
+
 *.html linguist-detectable=false
 *.html linguist-vendored
+**/*.html linguist-detectable=false
+**/*.html linguist-vendored
+
 *.css linguist-detectable=false
 *.css linguist-vendored
+**/*.css linguist-detectable=false
+**/*.css linguist-vendored
+
 *.js linguist-detectable=false
 *.js linguist-vendored
+**/*.js linguist-detectable=false
+**/*.js linguist-vendored
 
 # Ensure Python is prioritized
 *.py linguist-detectable=true
+**/*.py linguist-detectable=true
