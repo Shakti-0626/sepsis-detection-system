@@ -1,24 +1,12 @@
-# Force GitHub Linguist to ignore HTML/CSS/JS everywhere
-templates/** linguist-detectable=false
+# Ignore HTML, CSS and JS from language statistics
+templates/* linguist-vendored
 templates/** linguist-vendored
-static/** linguist-detectable=false
+static/* linguist-vendored
 static/** linguist-vendored
 
-*.html linguist-detectable=false
 *.html linguist-vendored
-**/*.html linguist-detectable=false
-**/*.html linguist-vendored
-
-*.css linguist-detectable=false
+*.html linguist-detectable=false
 *.css linguist-vendored
-**/*.css linguist-detectable=false
-**/*.css linguist-vendored
-
-*.js linguist-detectable=false
+*.css linguist-detectable=false
 *.js linguist-vendored
-**/*.js linguist-detectable=false
-**/*.js linguist-vendored
-
-# Ensure Python is prioritized
-*.py linguist-detectable=true
-**/*.py linguist-detectable=true
+*.js linguist-detectable=false
