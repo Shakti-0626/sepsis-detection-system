@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}System Architecture & Clinical Guidelines{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <!-- Project Description & Machine Learning Architecture -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h4 class="fw-bold text-dark mb-3">
+                    <i class="fa-solid fa-network-wired text-primary me-2"></i>Machine Learning & Clinical CDS Architecture
+                </h4>
+                <p class="text-secondary leading-relaxed">
+                    The <strong>Sepsis Disease Detection System</strong> is an end-to-end clinical decision support (CDS) application designed to alert healthcare professionals of early-stage sepsis in ICU and emergency settings. By analyzing dynamic physiological vital signs alongside diagnostic laboratory markers, the platform enables rapid triage prior to septic shock onset.
+                </p>
+
+                <h6 class="fw-bold text-dark mt-4 mb-2 text-uppercase fs-7">End-to-End Pipeline Workflow:</h6>
+                <div class="row g-3 my-2 text-center">
+                    <div class="col-md-3">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <i class="fa-solid fa-hospital-user text-primary fs-3 mb-2"></i>
+                            <div class="fw-bold fs-7">1. Clinical Ingestion</div>
+                            <small class="text-muted fs-8">15 raw ICU vitals & lab tests</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <i class="fa-solid fa-dna text-success fs-3 mb-2"></i>
+                            <div class="fw-bold fs-7">2. Feature Engineering</div>
+                            <small class="text-muted fs-8">Shock Index, qSOFA, SIRS, MAP</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <i class="fa-solid fa-microchip text-danger fs-3 mb-2"></i>
+                            <div class="fw-bold fs-7">3. XGBoost Model</div>
+                            <small class="text-muted fs-8">Gradient boosted tree with class weighting</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <i class="fa-solid fa-desktop text-info fs-3 mb-2"></i>
+                            <div class="fw-bold fs-7">4. Flask Decision UI</div>
+                            <small class="text-muted fs-8">Real-time risk scoring & alerts</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold text-dark mt-4 mb-3 text-uppercase fs-7">Feature Engineering Specifications:</h6>
+                <ul class="text-secondary fs-7 mb-0">
+                    <li class="mb-2">
+                        <strong>Shock Index (SI):</strong> Calculated as <code>Heart Rate / Systolic Blood Pressure</code>. Normal values range from 0.5 to 0.7. Values &ge; 0.9 correlate with elevated left ventricular stroke volume depression, occult hypoperfusion, and hyperlactatemia.
+                    </li>
+                    <li class="mb-2">
+                        <strong>Quick SOFA (qSOFA) Score:</strong> Sepsis-3 consensus bedside risk score. Patient receives 1 point each for:
+                        Respiration Rate &ge; 22, Systolic BP &le; 100 mmHg, and altered mental status / MAP &lt; 65 mmHg. Scores &ge; 2 suggest elevated mortality risk.
+                    </li>
+                    <li class="mb-2">
+                        <strong>SIRS Criteria (Systemic Inflammatory Response Syndrome):</strong> Evaluates systemic inflammation through Body Temp (&gt;38.3°C or &lt;36°C), Heart Rate &gt; 90 bpm, Respiration Rate &gt; 20 bpm, and WBC count (&gt;12,000 or &lt;4,000 /µL).
+                    </li>
+                    <li>
+                        <strong>Mean Arterial Pressure (MAP):</strong> Derived via <code>(SBP + 2*DBP) / 3</code>. Maintaining MAP &ge; 65 mmHg is critical in septic shock resuscitation.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- REST API Specification -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="fa-solid fa-code text-primary me-2"></i>Developer REST API Reference
+                </h5>
+                <p class="text-secondary fs-7">
+                    Health systems (EHR/EMR) can programmatically query sepsis predictions via standard JSON requests.
+                </p>
+
+                <div class="bg-dark text-white p-3 rounded font-monospace fs-8 mb-3">
+                    <span class="text-info">POST</span> /api/predict<br>
+                    Content-Type: application/json<br><br>
+                    {<br>
+                    &nbsp;&nbsp;"Age": 68, "ICULOS": 24, "HR": 115, "O2Sat": 91,<br>
+                    &nbsp;&nbsp;"Temp": 39.1, "SBP": 88, "DBP": 52, "Resp": 26,<br>
+                    &nbsp;&nbsp;"WBC": 18.2, "Platelets": 85, "Creatinine": 2.2, "Lactate": 3.9<br>
+                    }
+                </div>
+
+                <div class="bg-light p-3 rounded border font-monospace fs-8">
+                    <div class="text-muted mb-1">// Sample JSON Response:</div>
+                    {<br>
+                    &nbsp;&nbsp;"status": "success",<br>
+                    &nbsp;&nbsp;"sepsis_probability_pct": 87.4,<br>
+                    &nbsp;&nbsp;"risk_level": "High Risk (Critical Sepsis / Septic Shock Alert)",<br>
+                    &nbsp;&nbsp;"clinical_scores": { "shock_index": 1.31, "qsofa_score": 3, "sirs_score": 4 },<br>
+                    &nbsp;&nbsp;"model_source": "XGBoost Classifier (Trained Model)"<br>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Training Performance & Clinical References -->
+    <div class="col-lg-4">
+        <!-- Model Metrics Card -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h6 class="mb-0 fw-bold">
+                    <i class="fa-solid fa-chart-simple text-success me-2"></i>Validation Performance
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                {% if metrics %}
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted">ROC-AUC:</span>
+                    <strong class="text-success">{{ metrics.roc_auc }}</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted">Sensitivity / Recall:</span>
+                    <strong class="text-primary">{{ metrics.recall }}</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted">Precision:</span>
+                    <strong>{{ metrics.precision }}</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted">F1-Score:</span>
+                    <strong>{{ metrics.f1_score }}</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                    <span class="text-muted">Accuracy:</span>
+                    <strong>{{ (metrics.accuracy * 100)|round(1) }}%</strong>
+                </div>
+                {% else %}
+                <div class="alert alert-secondary fs-7 mb-0">
+                    Run <code>python model/train.py</code> to view cross-validated XGBoost metrics directly from your training run.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Clinical Guidelines Card -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h6 class="mb-0 fw-bold">
+                    <i class="fa-solid fa-book-medical text-primary me-2"></i>Medical Consensus References
+                </h6>
+            </div>
+            <div class="card-body p-4 fs-7 text-secondary">
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                    <li>
+                        <i class="fa-solid fa-check text-primary me-2"></i>
+                        <strong>Sepsis-3 Consensus Definitions:</strong> The Third International Consensus Definitions for Sepsis and Septic Shock (JAMA 2016).
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-check text-primary me-2"></i>
+                        <strong>Surviving Sepsis Campaign:</strong> International Guidelines for Management of Sepsis and Septic Shock (Critical Care Medicine 2021).
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-check text-primary me-2"></i>
+                        <strong>PhysioNet Challenge 2019:</strong> Early Prediction of Sepsis from Clinical Data (CinC / PhysioNet).
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
